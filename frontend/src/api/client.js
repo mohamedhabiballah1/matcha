@@ -58,4 +58,73 @@ export const profileAPI = {
     deletePicture: (pictureId) => apiRequest(`/profile/pictures/${pictureId}`, { method: 'DELETE' })
 };
 
+/**
+ * Browse API
+ */
+export const browseAPI = {
+    getSuggestions: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return apiRequest(`/browse?${query}`);
+    },
+    getSortOptions: () => apiRequest('/browse/sort-options')
+};
+
+/**
+ * Search API
+ */
+export const searchAPI = {
+    search: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return apiRequest(`/search?${query}`);
+    },
+    getFilterOptions: () => apiRequest('/search/filters')
+};
+
+/**
+ * Interaction API
+ */
+export const interactionAPI = {
+    viewProfile: (userId) => apiRequest(`/interactions/view/${userId}`),
+    like: (userId) => apiRequest(`/interactions/like/${userId}`, { method: 'POST' }),
+    unlike: (userId) => apiRequest(`/interactions/like/${userId}`, { method: 'DELETE' }),
+    block: (userId) => apiRequest(`/interactions/block/${userId}`, { method: 'POST' }),
+    unblock: (userId) => apiRequest(`/interactions/block/${userId}`, { method: 'DELETE' }),
+    report: (userId, reason) => apiRequest(`/interactions/report/${userId}`, { 
+        method: 'POST', 
+        body: JSON.stringify({ reason }) 
+    }),
+    getVisitors: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return apiRequest(`/interactions/visitors?${query}`);
+    },
+    getMatches: () => apiRequest('/interactions/matches'),
+    getLikedBy: () => apiRequest('/interactions/liked-by'),
+    getBlocked: () => apiRequest('/interactions/blocked')
+};
+
+/**
+ * Chat API
+ */
+export const chatAPI = {
+    getConversations: () => apiRequest('/chat/conversations'),
+    getMessages: (userId, params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return apiRequest(`/chat/messages/${userId}?${query}`);
+    },
+    getUnreadCount: () => apiRequest('/chat/unread')
+};
+
+/**
+ * Notification API
+ */
+export const notificationAPI = {
+    getNotifications: (params = {}) => {
+        const query = new URLSearchParams(params).toString();
+        return apiRequest(`/notifications?${query}`);
+    },
+    getUnreadCount: () => apiRequest('/notifications/unread'),
+    markAsRead: (notificationId) => apiRequest(`/notifications/${notificationId}/read`, { method: 'PUT' }),
+    markAllAsRead: () => apiRequest('/notifications/read-all', { method: 'PUT' })
+};
+
 export default apiRequest;

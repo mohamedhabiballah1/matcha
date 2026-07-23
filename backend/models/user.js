@@ -141,9 +141,24 @@ const updateLastSeen = async (userId) => {
  */
 const getFullProfile = async (userId) => {
     const result = await db.query(
-        `SELECT id, email, username, first_name, last_name, gender, sexual_pref, bio, 
-                birth_date, fame_rating, latitude, longitude, city, last_seen, is_online, 
+        `SELECT id, email, username, first_name, last_name, gender, sexual_pref, bio,
+                birth_date, fame_rating, latitude, longitude, city, last_seen, is_online,
                 created_at, updated_at
+         FROM users WHERE id = $1`,
+        [userId]
+    );
+    return result.rows[0];
+};
+
+/**
+ * Get another user's public profile - excludes email and password (spec §3.5:
+ * viewing a profile must show everything except email and password)
+ */
+const getPublicProfile = async (userId) => {
+    const result = await db.query(
+        `SELECT id, username, first_name, last_name, gender, sexual_pref, bio,
+                birth_date, fame_rating, latitude, longitude, city, last_seen, is_online,
+                created_at
          FROM users WHERE id = $1`,
         [userId]
     );
@@ -212,6 +227,7 @@ module.exports = {
     resetPassword,
     updateLastSeen,
     getFullProfile,
+    getPublicProfile,
     updateProfile,
     updateLocation
 };

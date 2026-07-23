@@ -11,8 +11,8 @@ const viewProfile = async (req, res) => {
     try {
         const { userId } = req.params;
         
-        // Check if user exists
-        const user = await UserModel.getFullProfile(userId);
+        // Check if user exists (public profile - never expose email/password to viewers)
+        const user = await UserModel.getPublicProfile(userId);
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
         }

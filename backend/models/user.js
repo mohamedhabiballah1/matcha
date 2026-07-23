@@ -114,6 +114,10 @@ const setResetToken = async (email) => {
  * Reset password
  */
 const resetPassword = async (token, newPassword) => {
+    if (checkDictionary(newPassword)) {
+        throw new Error('Password is too common. Please choose a stronger password.');
+    }
+
     const passwordHash = await hashPassword(newPassword);
     
     await db.query(
@@ -186,12 +190,12 @@ const updateProfile = async (userId, updates) => {
 /**
  * Update user location
  */
-const updateLocation = async (userId, latitude, longitude, city) => {
+const updateLocation = async (userId, latitude, longitude, city, locationConsent) => {
     const result = await db.query(
-        `UPDATE users SET latitude = $1, longitude = $2, city = $3, updated_at = CURRENT_TIMESTAMP
-         WHERE id = $4
-         RETURNING latitude, longitude, city`,
-        [latitude, longitude, city, userId]
+        `UPDATE users SET latitude = $1, longitude = $2, city = $3, location_consent = $4, updated_at = CURRENT_TIMESTAMP
+         WHERE id = $5
+         RETURNING latitude, longitude, city, location_consent`,
+        [latitude, longitude, city, locationConsent, userId]
     );
     return result.rows[0];
 };

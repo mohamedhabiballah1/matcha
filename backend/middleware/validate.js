@@ -171,11 +171,113 @@ const validateResetPassword = (req, res, next) => {
     next();
 };
 
+/**
+ * Profile update validation middleware
+ */
+const validateProfileUpdate = (req, res, next) => {
+    const errors = [];
+    const { first_name, last_name, email, bio, gender, sexual_pref } = req.body;
+
+    if (first_name !== undefined) {
+        req.body.first_name = sanitize(first_name);
+        if (!first_name || first_name.trim().length === 0) {
+            errors.push('First name cannot be empty');
+        } else if (!isValidName(first_name)) {
+            errors.push('Invalid first name');
+        }
+    }
+
+    if (last_name !== undefined) {
+        req.body.last_name = sanitize(last_name);
+        if (!last_name || last_name.trim().length === 0) {
+            errors.push('Last name cannot be empty');
+        } else if (!isValidName(last_name)) {
+            errors.push('Invalid last name');
+        }
+    }
+
+    if (email !== undefined) {
+        req.body.email = sanitize(email);
+        if (!email || email.trim().length === 0) {
+            errors.push('Email cannot be empty');
+        } else if (!isValidEmail(email)) {
+            errors.push('Invalid email format');
+        }
+    }
+
+    if (bio !== undefined) {
+        req.body.bio = sanitize(bio);
+        if (bio && bio.length > 500) {
+            errors.push('Bio must be 500 characters or less');
+        }
+    }
+
+    if (gender !== undefined && gender !== '' && !['male', 'female', 'other'].includes(gender)) {
+        errors.push('Invalid gender value');
+    }
+
+    if (sexual_pref !== undefined && sexual_pref !== '' && !['heterosexual', 'homosexual', 'bisexual'].includes(sexual_pref)) {
+        errors.push('Invalid sexual preference value');
+    }
+
+    if (errors.length > 0) {
+        return res.status(400).json({ errors });
+    }
+
+    next();
+};
+
+/**
+ * Tag update validation middleware
+ */
+const validateTagUpdate = (req, res, next) => {
+    const { tags } = req.body;
+
+    if (!Array.isArray(tags)) {
+        return res.status(400).json({ errors: ['Tags must be an array'] });
+    }
+
+    if (tags.length > 10) {
+        return res.status(400).json({ errors: ['Maximum 10 tags allowed'] });
+    }
+
+    for (const tag of tags) {
+        if (typeof tag !== 'string' || tag.trim().length === 0) {
+            return res.status(400).json({ errors: ['Tags cannot be empty'] });
+        }
+        if (tag.length > 30) {
+            return res.status(400).json({ errors: ['Tag must be 30 characters or less'] });
+        }
+    }
+
+    next();
+};
+
+/**
+ * Report validation middleware
+ */
+const validateReport = (req, res, next) => {
+    const { reason } = req.body;
+
+    if (!reason || typeof reason !== 'string' || reason.trim().length === 0) {
+        return res.status(400).json({ errors: ['Report reason is required'] });
+    }
+
+    if (reason.length > 500) {
+        return res.status(400).json({ errors: ['Report reason must be 500 characters or less'] });
+    }
+
+    next();
+};
+
 module.exports = {
     validateRegistration,
     validateLogin,
     validateResetRequest,
     validateResetPassword,
+    validateProfileUpdate,
+    validateTagUpdate,
+    validateReport,
     isValidEmail,
     isValidUsername,
     isValidPassword,

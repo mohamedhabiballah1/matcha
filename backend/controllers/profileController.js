@@ -73,15 +73,28 @@ const updateProfile = async (req, res) => {
  */
 const updateLocation = async (req, res) => {
     try {
-        const { latitude, longitude, city } = req.body;
-        
-        if (!city) {
+        const { latitude, longitude, city, locationConsent } = req.body;
+
+        if (!city || typeof city !== 'string' || city.trim().length === 0) {
             return res.status(400).json({ error: 'City is required' });
         }
-        
-        const location = await UserModel.updateLocation(req.user.id, latitude, longitude, city);
-        
-        res.json({ 
+
+        // GPS coordinates are only accepted when the user has given consent (§3.2);
+        // otherwise location falls back to the manually entered city only.
+        let lat = null;
+        let lon = null;
+        if (locationConsent) {
+            lat = Number(latitude);
+            lon = Number(longitude);
+            if (!Number.isFinite(lat) || lat < -90 || lat > 90 ||
+                !Number.isFinite(lon) || lon < -180 || lon > 180) {
+                return res.status(400).json({ error: 'Invalid coordinates' });
+            }
+        }
+
+        const location = await UserModel.updateLocation(req.user.id, lat, lon, city.trim(), !!locationConsent);
+
+        res.json({
             message: 'Location updated successfully',
             location
         });
@@ -194,8 +207,12 @@ const uploadPicture = async (req, res) => {
 const setProfilePicture = async (req, res) => {
     try {
         const { pictureId } = req.params;
-        
-        await PictureModel.setProfilePicture(req.user.id, parseInt(pictureId));
+
+        if (!/^\d+$/.test(pictureId)) {
+            return res.status(400).json({ error: 'Invalid picture id' });
+        }
+
+        await PictureModel.setProfilePicture(req.user.id, parseInt(pictureId, 10));
         
         res.json({ message: 'Profile picture updated' });
     } catch (error) {
@@ -210,8 +227,12 @@ const setProfilePicture = async (req, res) => {
 const deletePicture = async (req, res) => {
     try {
         const { pictureId } = req.params;
-        
-        const picture = await PictureModel.deletePicture(parseInt(pictureId), req.user.id);
+
+        if (!/^\d+$/.test(pictureId)) {
+            return res.status(400).json({ error: 'Invalid picture id' });
+        }
+
+        const picture = await PictureModel.deletePicture(parseInt(pictureId, 10), req.user.id);
         
         if (!picture) {
             return res.status(404).json({ error: 'Picture not found' });

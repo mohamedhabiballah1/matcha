@@ -67,7 +67,21 @@ const deletePicture = async (pictureId, userId) => {
         'DELETE FROM pictures WHERE id = $1 AND user_id = $2 RETURNING url, is_profile',
         [pictureId, userId]
     );
-    return result.rows[0];
+
+    const deleted = result.rows[0];
+
+    // If the deleted picture was the profile picture, promote the oldest remaining one
+    if (deleted && deleted.is_profile) {
+        await db.query(
+            `UPDATE pictures SET is_profile = TRUE
+             WHERE id = (
+                 SELECT id FROM pictures WHERE user_id = $1 ORDER BY created_at LIMIT 1
+             )`,
+            [userId]
+        );
+    }
+
+    return deleted;
 };
 
 /**

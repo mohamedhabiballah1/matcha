@@ -1,0 +1,18 @@
+/* Figtree — self-hosted variable font (weights 300-900 in one file). */
+@font-face {
+  font-family: 'Figtree';
+  src: url('../assets/fonts/Figtree-Variable.woff2') format('woff2-variations'),
+       url('../assets/fonts/Figtree-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../assets/fonts/Figtree-Variable-Italic.woff2') format('woff2-variations'),
+       url('../assets/fonts/Figtree-Variable-Italic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}

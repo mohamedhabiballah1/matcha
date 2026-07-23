@@ -5,6 +5,10 @@ import Search from './pages/Search'
 import ProfileView from './pages/ProfileView'
 import Chat from './pages/Chat'
 import Notifications from './components/Notifications'
+import { ThemeToggle } from './components/ui/ThemeToggle/ThemeToggle'
+import { Logo } from './components/brand/Logo'
+import { Button } from './components/ui/Button/Button'
+import { Input } from './components/ui/Input/Input'
 import { chatAPI, notificationAPI } from './api/client'
 
 function App() {
@@ -13,6 +17,9 @@ function App() {
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [unreadNotifications, setUnreadNotifications] = useState(0)
   const [error, setError] = useState(null)
+  const [demoLoading, setDemoLoading] = useState(false)
+  const [demoEmail, setDemoEmail] = useState('')
+  const [demoPassword, setDemoPassword] = useState('')
 
   const fetchUnreadCounts = useCallback(async () => {
     try {
@@ -60,6 +67,9 @@ function App() {
       default:
         return (
           <div className="page" style={{ textAlign: 'center', paddingTop: '4rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+              <Logo variant="mark" size={72} animated />
+            </div>
             <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Matcha</h1>
             <p className="text-muted" style={{ fontSize: '1.1rem', marginBottom: '2rem' }}>
               Because love, too, can be industrialized.
@@ -67,6 +77,51 @@ function App() {
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button className="primary" onClick={() => setCurrentPage('browse')}>Browse</button>
               <button onClick={() => setCurrentPage('search')}>Search</button>
+            </div>
+
+            {/* Block 4 review showcase — temporary, removed once real pages exist */}
+            <div style={{ maxWidth: 420, margin: '3rem auto 0', textAlign: 'left' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
+                <Button variant="primary">Primary</Button>
+                <Button variant="secondary">Secondary</Button>
+                <Button variant="ghost">Ghost</Button>
+                <Button variant="danger">Danger</Button>
+                <Button variant="warm">Warm</Button>
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
+                <Button size="sm">Small</Button>
+                <Button size="md">Medium</Button>
+                <Button size="lg">Large</Button>
+                <Button
+                  loading={demoLoading}
+                  onClick={() => {
+                    setDemoLoading(true)
+                    setTimeout(() => setDemoLoading(false), 1500)
+                  }}
+                >
+                  {demoLoading ? 'Loading' : 'Click to load'}
+                </Button>
+                <Button disabled>Disabled</Button>
+              </div>
+
+              <Input
+                label="Email"
+                type="email"
+                placeholder="you@example.com"
+                value={demoEmail}
+                onChange={(e) => setDemoEmail(e.target.value)}
+                hint="We'll never share your email."
+                required
+              />
+              <Input
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                value={demoPassword}
+                onChange={(e) => setDemoPassword(e.target.value)}
+                error={demoPassword.length > 0 && demoPassword.length < 8 ? 'Must be at least 8 characters' : undefined}
+                required
+              />
             </div>
           </div>
         )
@@ -100,16 +155,9 @@ function App() {
         }}>
           <button
             onClick={() => setCurrentPage('home')}
-            style={{
-              background: 'none',
-              border: 'none',
-              fontSize: '1.25rem',
-              fontWeight: '700',
-              color: 'var(--color-accent)',
-              padding: 0
-            }}
+            style={{ background: 'none', border: 'none', padding: 0 }}
           >
-            Matcha
+            <Logo variant="full" size={28} />
           </button>
           
           <nav style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
@@ -156,6 +204,8 @@ function App() {
               </button>
             ))}
           </nav>
+
+          <ThemeToggle />
         </div>
       </header>
       

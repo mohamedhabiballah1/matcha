@@ -177,11 +177,11 @@ const resetPassword = async (req, res) => {
         
         // Reset password
         await UserModel.resetPassword(token, password);
-        
+
         res.json({ message: 'Password reset successful. You can now login with your new password.' });
     } catch (error) {
         console.error('Password reset error:', error);
-        res.status(500).json({ error: 'Password reset failed' });
+        res.status(400).json({ error: error.message || 'Password reset failed' });
     }
 };
 

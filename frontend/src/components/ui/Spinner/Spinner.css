@@ -1,0 +1,15 @@
+.matcha-spinner {
+  animation: matcha-spin 0.7s linear infinite;
+}
+
+@keyframes matcha-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-spinner {
+    animation-duration: 1.6s;
+  }
+}

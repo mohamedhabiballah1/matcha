@@ -270,6 +270,22 @@ const validateReport = (req, res, next) => {
     next();
 };
 
+/**
+ * Rejects malformed :userId route params before they reach a parameterized
+ * SQL query - Postgres throws "invalid input syntax for type uuid" on a
+ * non-UUID value, which would otherwise surface as an unhandled 500.
+ */
+const validateUUIDParam = (paramName) => (req, res, next) => {
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const value = req.params[paramName];
+
+    if (!uuidRegex.test(value)) {
+        return res.status(404).json({ error: 'User not found' });
+    }
+
+    next();
+};
+
 module.exports = {
     validateRegistration,
     validateLogin,
@@ -278,6 +294,7 @@ module.exports = {
     validateProfileUpdate,
     validateTagUpdate,
     validateReport,
+    validateUUIDParam,
     isValidEmail,
     isValidUsername,
     isValidPassword,

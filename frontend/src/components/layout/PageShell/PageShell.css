@@ -4,6 +4,12 @@
   flex-direction: column;
 }
 
+.matcha-page-shell__sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
 .matcha-page-shell__main {
   flex: 1;
 }

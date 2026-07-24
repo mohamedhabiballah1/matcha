@@ -82,6 +82,12 @@ function AppShell() {
           { label: 'Log out', onClick: logout },
         ],
       }}
+      footerProps={{
+        links: [
+          { label: 'Portfolio', href: 'https://habiballahmohamed.vercel.app' },
+          { label: 'GitHub', href: 'https://github.com/mohamedhabiballah1' },
+        ],
+      }}
     >
       <Suspense fallback={<PageLoadingFallback />}>
         <Routes>

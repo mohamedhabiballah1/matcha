@@ -23,7 +23,7 @@ export function About() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, delay: 0.08 }}
         >
-          Matcha is the final project for the 42/1337 web curriculum: build a
+          Matcha is a project for the 42/1337 web curriculum: build a
           working dating platform from a bare subject sheet, with none of the
           usual shortcuts. No ORM, no account-manager library, no validator
           package. Every SQL query is hand-written and parameterized, every

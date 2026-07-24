@@ -10,6 +10,18 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+// Mailtrap's live-sending API rejects mail from any domain you haven't
+// verified in their dashboard - matcha.app was never verified, so every
+// send failed with "550 Sending from domain matcha.app is not allowed".
+// Split into name/address (rather than one "Name <addr>" string) so
+// nothing needs quoting in .env or in docker-compose.yml's ${VAR}
+// substitution. Defaults point at Mailtrap's shared demo sending domain,
+// which works for any Mailtrap account with no verification needed.
+const MAIL_FROM = {
+    name: process.env.MAIL_FROM_NAME || 'Matcha',
+    address: process.env.MAIL_FROM_EMAIL || 'hello@demomailtrap.co'
+};
+
 /**
  * Send verification email
  * @param {string} to - Recipient email
@@ -20,7 +32,7 @@ const sendVerificationEmail = async (to, token) => {
     const verificationUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/verify-email?token=${token}`;
     
     const mailOptions = {
-        from: '"Matcha" <noreply@matcha.app>',
+        from: MAIL_FROM,
         to,
         subject: 'Verify your Matcha account',
         html: `
@@ -45,7 +57,7 @@ const sendResetEmail = async (to, token) => {
     const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password?token=${token}`;
     
     const mailOptions = {
-        from: '"Matcha" <noreply@matcha.app>',
+        from: MAIL_FROM,
         to,
         subject: 'Reset your Matcha password',
         html: `
@@ -70,7 +82,7 @@ const sendResetEmail = async (to, token) => {
  */
 const sendEmail = async (to, subject, text, html = null) => {
     const mailOptions = {
-        from: '"Matcha" <noreply@matcha.app>',
+        from: MAIL_FROM,
         to,
         subject,
         text,

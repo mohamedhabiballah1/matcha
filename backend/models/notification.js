@@ -20,7 +20,7 @@ const createNotification = async (userId, type, fromUserId) => {
 const getNotifications = async (userId, limit = 50, offset = 0) => {
     const result = await db.query(
         `SELECT n.id, n.type, n.is_read, n.created_at,
-                u.username, u.first_name, u.last_name,
+                u.id as from_user_id, u.username, u.first_name, u.last_name,
                 p.url as profile_picture
          FROM notifications n
          JOIN users u ON n.from_user_id = u.id

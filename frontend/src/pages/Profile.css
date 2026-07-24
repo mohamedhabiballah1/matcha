@@ -1,0 +1,114 @@
+.matcha-profile-page {
+  padding-block: var(--space-6);
+  max-width: 640px;
+}
+
+.matcha-profile-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.matcha-profile-page__card {
+  padding: var(--space-5);
+}
+
+.matcha-profile-page__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.matcha-profile-page__name {
+  font-size: var(--fs-xl);
+}
+
+.matcha-profile-page__age {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.matcha-profile-page__username,
+.matcha-profile-page__fame {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.matcha-profile-page__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.matcha-profile-page__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.matcha-profile-page__details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .matcha-profile-page__details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.matcha-profile-page__details dt {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.matcha-profile-page__details dd {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.matcha-profile-page__section {
+  margin-bottom: var(--space-4);
+}
+
+.matcha-profile-page__section h3 {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+
+.matcha-profile-page__section p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.matcha-profile-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.matcha-profile-page__tag {
+  padding: 2px var(--space-3);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}

@@ -1,0 +1,16 @@
+/* Intrinsic responsive grid - degrades gracefully between breakpoints
+   without needing a media query per column count (DESIGN.md §9.3):
+   <480px 1 col, 480-767 2 col, 768-1023 2-3 col, >=1024 3-4 col. */
+.matcha-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.matcha-match-grid__skeleton-card {
+  overflow: hidden;
+}
+
+.matcha-match-grid__pagination {
+  margin-top: var(--space-6);
+}

@@ -1,0 +1,113 @@
+.matcha-message-thread {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.matcha-message-thread__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.matcha-message-thread__back {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.matcha-message-thread__name {
+  font-weight: 600;
+}
+
+.matcha-message-thread__status {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.matcha-message-thread__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.matcha-message-thread__bubble {
+  max-width: 75%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.matcha-message-thread__bubble--theirs {
+  align-self: flex-start;
+  background: var(--bg-subtle);
+  color: var(--text);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.matcha-message-thread__bubble--mine {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.matcha-message-thread__composer {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.matcha-message-thread__input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.matcha-message-thread__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.matcha-message-thread__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-message-thread__send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.matcha-message-thread__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

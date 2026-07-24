@@ -1,0 +1,71 @@
+.matcha-notifications {
+  padding-block: var(--space-6);
+  max-width: 640px;
+}
+
+.matcha-notifications__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.matcha-notifications__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.matcha-notifications__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-2);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-notifications__item:hover {
+  background: var(--bg-subtle);
+}
+
+.matcha-notifications__item--unread {
+  background: var(--accent-soft);
+}
+
+.matcha-notifications__item--unread:hover {
+  background: var(--accent-soft);
+  filter: brightness(0.97);
+}
+
+.matcha-notifications__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.matcha-notifications__text {
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.matcha-notifications__time {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.matcha-notifications__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}

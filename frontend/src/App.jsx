@@ -1,228 +1,123 @@
-import { useState, useEffect, useCallback } from 'react'
-import Profile from './pages/Profile'
-import Browse from './pages/Browse'
-import Search from './pages/Search'
-import ProfileView from './pages/ProfileView'
-import Chat from './pages/Chat'
-import Notifications from './components/Notifications'
-import { ThemeToggle } from './components/ui/ThemeToggle/ThemeToggle'
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { PageShell } from './components/layout/PageShell/PageShell'
 import { Logo } from './components/brand/Logo'
-import { Button } from './components/ui/Button/Button'
-import { Input } from './components/ui/Input/Input'
-import { chatAPI, notificationAPI } from './api/client'
+import { Spinner } from './components/ui/Spinner/Spinner'
+import { ProtectedRoute } from './routes/ProtectedRoute'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import { SocketProvider, useSocket } from './context/SocketContext'
 
-function App() {
-  const [currentPage, setCurrentPage] = useState('home')
-  const [viewingUserId, setViewingUserId] = useState(null)
-  const [unreadMessages, setUnreadMessages] = useState(0)
-  const [unreadNotifications, setUnreadNotifications] = useState(0)
-  const [error, setError] = useState(null)
-  const [demoLoading, setDemoLoading] = useState(false)
-  const [demoEmail, setDemoEmail] = useState('')
-  const [demoPassword, setDemoPassword] = useState('')
+const Landing = lazy(() => import('./pages/Landing'))
+const Register = lazy(() => import('./pages/Register'))
+const Login = lazy(() => import('./pages/Login'))
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const Browse = lazy(() => import('./pages/Browse'))
+const Search = lazy(() => import('./pages/Search'))
+const Profile = lazy(() => import('./pages/Profile'))
+const ProfileEdit = lazy(() => import('./pages/ProfileEdit'))
+const UserProfile = lazy(() => import('./pages/UserProfile'))
+const ChatList = lazy(() => import('./pages/ChatList'))
+const ChatThread = lazy(() => import('./pages/ChatThread'))
+const Notifications = lazy(() => import('./pages/Notifications'))
+const Settings = lazy(() => import('./pages/Settings'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
-  const fetchUnreadCounts = useCallback(async () => {
-    try {
-      const [msgData, notifData] = await Promise.all([
-        chatAPI.getUnreadCount().catch(() => ({ count: 0 })),
-        notificationAPI.getUnreadCount().catch(() => ({ count: 0 }))
-      ]);
-      setUnreadMessages(msgData.count || 0);
-      setUnreadNotifications(notifData.count || 0);
-    } catch {
-      // silent fail — counts will stay at last known value
-    }
-  }, []);
+const NAV_ITEMS = [
+  { key: 'browse', label: 'Browse', to: '/browse' },
+  { key: 'search', label: 'Search', to: '/search' },
+  { key: 'profile', label: 'Profile', to: '/profile' },
+]
 
-  useEffect(() => {
-    fetchUnreadCounts();
-    const interval = setInterval(fetchUnreadCounts, 15000);
-    return () => clearInterval(interval);
-  }, [fetchUnreadCounts]);
+function PageLoadingFallback() {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', padding: 'var(--space-8)' }}>
+      <Spinner size={28} />
+    </div>
+  )
+}
 
-  const viewProfile = (userId) => {
-    setViewingUserId(userId)
-    setCurrentPage('viewProfile')
-  }
+// Shown instead of any route while the session bootstrap is in flight,
+// so a logged-in user never sees a flash of the login page on refresh
+// (DESIGN.md §11.3).
+function SplashScreen() {
+  return (
+    <div
+      style={{
+        minHeight: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 'var(--space-4)',
+      }}
+    >
+      <Logo variant="mark" size={48} />
+      <Spinner size={24} />
+    </div>
+  )
+}
 
-  const goBack = () => {
-    setViewingUserId(null)
-    setCurrentPage('browse')
-  }
+function AppShell() {
+  const { user, loading, logout } = useAuth()
+  const { unreadMessages, unreadNotifications } = useSocket()
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'profile':
-        return <Profile />
-      case 'browse':
-        return <Browse onViewProfile={viewProfile} />
-      case 'search':
-        return <Search onViewProfile={viewProfile} />
-      case 'viewProfile':
-        return <ProfileView userId={viewingUserId} onBack={goBack} />
-      case 'chat':
-        return <Chat onViewProfile={viewProfile} />
-      case 'notifications':
-        return <Notifications onViewProfile={viewProfile} />
-      default:
-        return (
-          <div className="page" style={{ textAlign: 'center', paddingTop: '4rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
-              <Logo variant="mark" size={72} animated />
-            </div>
-            <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Matcha</h1>
-            <p className="text-muted" style={{ fontSize: '1.1rem', marginBottom: '2rem' }}>
-              Because love, too, can be industrialized.
-            </p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button className="primary" onClick={() => setCurrentPage('browse')}>Browse</button>
-              <button onClick={() => setCurrentPage('search')}>Search</button>
-            </div>
+  if (loading) return <SplashScreen />
 
-            {/* Block 4 review showcase — temporary, removed once real pages exist */}
-            <div style={{ maxWidth: 420, margin: '3rem auto 0', textAlign: 'left' }}>
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                <Button variant="primary">Primary</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="danger">Danger</Button>
-                <Button variant="warm">Warm</Button>
-              </div>
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                <Button size="sm">Small</Button>
-                <Button size="md">Medium</Button>
-                <Button size="lg">Large</Button>
-                <Button
-                  loading={demoLoading}
-                  onClick={() => {
-                    setDemoLoading(true)
-                    setTimeout(() => setDemoLoading(false), 1500)
-                  }}
-                >
-                  {demoLoading ? 'Loading' : 'Click to load'}
-                </Button>
-                <Button disabled>Disabled</Button>
-              </div>
-
-              <Input
-                label="Email"
-                type="email"
-                placeholder="you@example.com"
-                value={demoEmail}
-                onChange={(e) => setDemoEmail(e.target.value)}
-                hint="We'll never share your email."
-                required
-              />
-              <Input
-                label="Password"
-                type="password"
-                placeholder="••••••••"
-                value={demoPassword}
-                onChange={(e) => setDemoPassword(e.target.value)}
-                error={demoPassword.length > 0 && demoPassword.length < 8 ? 'Must be at least 8 characters' : undefined}
-                required
-              />
-            </div>
-          </div>
-        )
-    }
-  }
+  const profilePicture = user?.pictures?.find((p) => p.is_profile)?.url
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {error && (
-        <div className="toast error" onClick={() => setError(null)}>
-          {error}
-        </div>
-      )}
-      
-      <header style={{
-        borderBottom: '1px solid var(--color-border)',
-        background: 'var(--color-surface)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 100
-      }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0.75rem 1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '0.75rem'
-        }}>
-          <button
-            onClick={() => setCurrentPage('home')}
-            style={{ background: 'none', border: 'none', padding: 0 }}
-          >
-            <Logo variant="full" size={28} />
-          </button>
-          
-          <nav style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-            {[
-              { key: 'browse', label: 'Browse' },
-              { key: 'search', label: 'Search' },
-              { key: 'chat', label: 'Chat', badge: unreadMessages },
-              { key: 'notifications', label: 'Alerts', badge: unreadNotifications },
-              { key: 'profile', label: 'Profile' }
-            ].map(item => (
-              <button
-                key={item.key}
-                onClick={() => setCurrentPage(item.key)}
-                style={{
-                  position: 'relative',
-                  background: currentPage === item.key ? 'var(--color-surface-hover)' : 'transparent',
-                  borderColor: currentPage === item.key ? 'var(--color-accent)' : 'transparent',
-                  color: currentPage === item.key ? 'var(--color-accent)' : 'var(--color-text-muted)',
-                  fontSize: '0.85rem',
-                  padding: '0.5rem 0.75rem'
-                }}
-              >
-                {item.label}
-                {item.badge > 0 && (
-                  <span style={{
-                    position: 'absolute',
-                    top: '2px',
-                    right: '2px',
-                    backgroundColor: 'var(--color-danger)',
-                    color: 'white',
-                    borderRadius: '50%',
-                    minWidth: '16px',
-                    height: '16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.6rem',
-                    fontWeight: '700',
-                    padding: '0 4px'
-                  }}>
-                    {item.badge > 99 ? '99+' : item.badge}
-                  </span>
-                )}
-              </button>
-            ))}
-          </nav>
+    <PageShell
+      headerProps={{
+        navItems: NAV_ITEMS,
+        unreadMessages,
+        unreadNotifications,
+        user: user
+          ? { name: `${user.first_name} ${user.last_name}`, avatarSrc: profilePicture }
+          : null,
+        userMenuItems: [
+          { label: 'My profile', to: '/profile' },
+          { label: 'Settings', to: '/settings' },
+          { label: 'Log out', onClick: logout },
+        ],
+      }}
+    >
+      <Suspense fallback={<PageLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/verify/:token" element={<VerifyEmail />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
 
-          <ThemeToggle />
-        </div>
-      </header>
-      
-      <main style={{ flex: 1 }}>
-        {renderPage()}
-      </main>
+          <Route path="/browse" element={<ProtectedRoute><Browse /></ProtectedRoute>} />
+          <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/profile/edit" element={<ProtectedRoute><ProfileEdit /></ProtectedRoute>} />
+          <Route path="/users/:userId" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+          <Route path="/chat" element={<ProtectedRoute><ChatList /></ProtectedRoute>} />
+          <Route path="/chat/:userId" element={<ProtectedRoute><ChatThread /></ProtectedRoute>} />
+          <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+          <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
 
-      <footer style={{
-        borderTop: '1px solid var(--color-border)',
-        padding: '1rem 1.5rem',
-        textAlign: 'center',
-        color: 'var(--color-text-muted)',
-        fontSize: '0.75rem'
-      }}>
-        Matcha © 2024 — 42 School Project
-      </footer>
-    </div>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </PageShell>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <SocketProvider>
+          <AppShell />
+        </SocketProvider>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
 

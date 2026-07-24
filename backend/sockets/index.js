@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const cookie = require('cookie');
 const db = require('../config/db');
 const MessageModel = require('../models/message');
 const NotificationModel = require('../models/notification');
@@ -15,8 +16,12 @@ const socketHandler = (io) => {
     // Middleware to authenticate socket connections
     io.use(async (socket, next) => {
         try {
-            const token = socket.handshake.auth.token;
-            
+            // Auth is an httpOnly cookie (same as the REST API), not a token
+            // the client can read and hand over explicitly. Parse it from
+            // the handshake's raw Cookie header instead.
+            const cookies = cookie.parse(socket.handshake.headers.cookie || '');
+            const token = cookies.token;
+
             if (!token) {
                 return next(new Error('Authentication required'));
             }

@@ -1,0 +1,317 @@
+.matcha-landing {
+  overflow-x: hidden;
+}
+
+.matcha-landing__section {
+  padding-block: var(--space-8);
+}
+
+.matcha-landing__section-title {
+  font-size: var(--fs-2xl);
+  max-width: 20ch;
+  margin-bottom: var(--space-5);
+}
+
+/* ---- hero ---- */
+
+.matcha-landing__hero {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.matcha-landing__hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.matcha-landing__hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.matcha-landing__headline {
+  font-size: var(--fs-3xl);
+  max-width: 20ch;
+}
+
+.matcha-landing__subtext {
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  max-width: 42ch;
+}
+
+.matcha-landing__hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.matcha-landing__hero-showcase {
+  position: relative;
+  height: 340px;
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.matcha-landing__showcase-card {
+  position: absolute;
+  width: 220px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.matcha-landing__showcase-card--back {
+  top: 0;
+  left: 0;
+  transform: rotate(-6deg);
+  opacity: 0.85;
+}
+
+.matcha-landing__showcase-card--front {
+  top: 48px;
+  left: 88px;
+  transform: rotate(4deg);
+}
+
+@media (min-width: 768px) {
+  .matcha-landing__hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .matcha-landing__hero-showcase {
+    justify-self: end;
+  }
+}
+
+/* ---- about ---- */
+
+.matcha-landing__about {
+  background: var(--bg-subtle);
+}
+
+.matcha-landing__about-inner {
+  max-width: 68ch;
+}
+
+.matcha-landing__about-body {
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+
+/* ---- features bento ---- */
+
+.matcha-landing__bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.matcha-landing__bento-cell {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--surface);
+}
+
+.matcha-landing__bento-cell--featured {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.matcha-landing__bento-icon {
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.matcha-landing__bento-title {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-2);
+}
+
+.matcha-landing__bento-body {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .matcha-landing__bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .matcha-landing__bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .matcha-landing__bento-cell--featured {
+    grid-column: span 2;
+  }
+}
+
+/* ---- tech stack ---- */
+
+.matcha-landing__tech-intro {
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin-bottom: var(--space-5);
+}
+
+.matcha-landing__tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.matcha-landing__tech-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+.matcha-landing__tech-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.matcha-landing__tech-logo {
+  display: block;
+}
+
+.matcha-landing__tech-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.matcha-landing__tech-note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .matcha-landing__tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .matcha-landing__tech-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ---- demo accounts ---- */
+
+.matcha-landing__demo {
+  background: var(--bg-subtle);
+}
+
+.matcha-landing__demo-intro {
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-bottom: var(--space-6);
+}
+
+.matcha-landing__code {
+  font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  color: var(--text);
+}
+
+.matcha-landing__demo-pairs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.matcha-landing__demo-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.matcha-landing__demo-heart {
+  color: var(--warm);
+  flex-shrink: 0;
+}
+
+.matcha-landing__demo-solo-label {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-3);
+}
+
+.matcha-landing__demo-solo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.matcha-landing__account {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.matcha-landing__demo-pair .matcha-landing__account {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.matcha-landing__account-name {
+  font-weight: 600;
+}
+
+.matcha-landing__account-username {
+  font-size: var(--fs-sm);
+  color: var(--accent);
+}
+
+.matcha-landing__account-city {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .matcha-landing__demo-solo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .matcha-landing__demo-pairs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .matcha-landing__demo-solo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

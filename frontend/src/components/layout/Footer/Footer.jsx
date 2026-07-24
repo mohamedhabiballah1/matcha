@@ -22,11 +22,19 @@ export function Footer({ links = [] }) {
 
         {links.length > 0 && (
           <nav className="matcha-footer__links" aria-label="Footer">
-            {links.map((link) => (
-              <a key={link.href} href={link.href} className="matcha-footer__link">
-                {link.label}
-              </a>
-            ))}
+            {links.map((link) => {
+              const isExternal = /^https?:\/\//.test(link.href);
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="matcha-footer__link"
+                  {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
         )}
       </div>

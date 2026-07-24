@@ -3,6 +3,18 @@ const { comparePassword } = require('../utils/password');
 const { sendVerificationEmail, sendResetEmail } = require('../utils/mailer');
 const { generateToken } = require('../middleware/auth');
 
+// Frontend (Vercel) and backend (Render) sit on different domains in
+// production, so the cookie must be sent cross-site: that requires
+// SameSite=None, which browsers only honour alongside Secure. Locally
+// (Docker, same-origin via the Vite proxy) SameSite=Lax over plain HTTP
+// is both sufficient and simpler to work with in a browser's dev tools.
+const isProduction = process.env.NODE_ENV === 'production';
+const AUTH_COOKIE_OPTIONS = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax'
+};
+
 /**
  * Register a new user
  */
@@ -83,9 +95,7 @@ const login = async (req, res) => {
         
         // Set cookie
         res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            ...AUTH_COOKIE_OPTIONS,
             maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
         
@@ -112,7 +122,7 @@ const login = async (req, res) => {
  * Logout user
  */
 const logout = (req, res) => {
-    res.clearCookie('token');
+    res.clearCookie('token', AUTH_COOKIE_OPTIONS);
     res.json({ message: 'Logout successful' });
 };
 

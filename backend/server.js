@@ -95,7 +95,10 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-const PORT = process.env.BACKEND_PORT || 3000;
+// Render assigns its own PORT and expects the app to listen on exactly
+// that; local Docker Compose has no such var, so BACKEND_PORT (fixed at
+// 3000, matching the compose port mapping) is the fallback there.
+const PORT = process.env.PORT || process.env.BACKEND_PORT || 3000;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -1,0 +1,23 @@
+.matcha-chat-page--mobile {
+  height: calc(100dvh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+}
+
+.matcha-chat-page--desktop {
+  height: calc(100dvh - var(--header-h));
+  display: flex;
+}
+
+.matcha-chat-page__sidebar {
+  flex: 0 0 320px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.matcha-chat-page__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}

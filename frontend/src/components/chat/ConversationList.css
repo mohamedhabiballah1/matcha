@@ -1,0 +1,46 @@
+.matcha-conversation-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.matcha-conversation-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  min-height: 44px;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-conversation-list__item:hover {
+  background: var(--bg-subtle);
+}
+
+.matcha-conversation-list__item--active {
+  background: var(--accent-soft);
+}
+
+.matcha-conversation-list__item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.matcha-conversation-list__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.matcha-conversation-list__name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.matcha-conversation-list__preview {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

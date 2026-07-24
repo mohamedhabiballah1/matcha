@@ -1,0 +1,47 @@
+.matcha-skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.matcha-skeleton--text {
+  height: 1em;
+  border-radius: var(--radius-sm);
+}
+
+.matcha-skeleton--circle {
+  border-radius: var(--radius-full);
+}
+
+.matcha-skeleton--rect {
+  border-radius: var(--radius-md);
+}
+
+/* Shimmer sweep. Uses transform only (no layout work). */
+.matcha-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text) 6%, transparent),
+    transparent
+  );
+  animation: matcha-skeleton-sweep 1.4s var(--ease-out) infinite;
+}
+
+@keyframes matcha-skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-skeleton::after {
+    animation: none;
+  }
+}

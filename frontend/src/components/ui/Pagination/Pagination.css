@@ -1,0 +1,59 @@
+.matcha-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.matcha-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding-inline: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-pagination__button:not(:disabled):hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.matcha-pagination__button--current {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.matcha-pagination__button--current:not(:disabled):hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.matcha-pagination__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.matcha-pagination__button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.matcha-pagination__ellipsis {
+  padding-inline: var(--space-1);
+  color: var(--text-muted);
+  user-select: none;
+}

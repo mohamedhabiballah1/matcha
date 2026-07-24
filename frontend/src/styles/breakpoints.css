@@ -1,0 +1,18 @@
+/*
+ * Breakpoint reference (literals — CSS custom properties don't work inside
+ * @media queries, so these can't live in tokens.css as --bp-* variables).
+ * Keep this file in sync with breakpoints.js. Mobile-first: write base
+ * styles for the smallest screen, then layer up with min-width queries.
+ *
+ *   xs   360px   smallest supported — must not break
+ *   sm   480px   large phones
+ *   md   768px   tablets / small laptops
+ *   lg   1024px  laptops
+ *   xl   1280px  desktops
+ *
+ * Usage pattern used everywhere:
+ *
+ *   .grid { grid-template-columns: 1fr; }
+ *   @media (min-width: 768px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+ *   @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+ */

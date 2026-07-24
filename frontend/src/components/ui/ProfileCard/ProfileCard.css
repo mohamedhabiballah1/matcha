@@ -1,0 +1,128 @@
+.matcha-profile-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+.matcha-profile-card:hover {
+  transform: translateY(-4px) rotate(0.4deg);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-soft);
+}
+
+.matcha-profile-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.matcha-profile-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.matcha-profile-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-subtle);
+}
+
+.matcha-profile-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.matcha-profile-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.matcha-profile-card__status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--text-muted);
+  border: 2px solid var(--surface);
+}
+
+.matcha-profile-card__status--online {
+  background: var(--success);
+}
+
+.matcha-profile-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.matcha-profile-card__name {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.matcha-profile-card__age {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.matcha-profile-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.matcha-profile-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.matcha-profile-card__tag {
+  padding: 1px var(--space-2);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.matcha-profile-card__tag--more {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-profile-card {
+    transition: border-color var(--dur-fast) linear;
+  }
+
+  .matcha-profile-card:hover,
+  .matcha-profile-card:active {
+    transform: none;
+  }
+}

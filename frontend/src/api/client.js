@@ -1,130 +1,74 @@
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 /**
- * Make API request
+ * Thrown on any non-2xx response. `errors` is the raw array of message
+ * strings the backend's hand-written validation middleware returns
+ * (e.g. { errors: ["Email is required"] }) - it isn't keyed by field
+ * name, so callers render it as a general list, not per-field messages.
+ * See DESIGN.md §11.6 decision log.
  */
-const apiRequest = async (endpoint, options = {}) => {
-    const url = `${API_BASE}${endpoint}`;
-    
-    const config = {
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        },
-        credentials: 'include',
-        ...options
-    };
-    
-    // Don't set Content-Type for FormData
-    if (options.body instanceof FormData) {
-        delete config.headers['Content-Type'];
+export class ApiError extends Error {
+  constructor(message, { status, errors } = {}) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.errors = errors;
+  }
+}
+
+// client.js stays framework-agnostic (no React, no router import) so it
+// can be used from anywhere. AuthContext subscribes here instead, and
+// reacts to a 401 by clearing its user state and redirecting.
+const unauthorizedListeners = new Set();
+
+export function onUnauthorized(listener) {
+  unauthorizedListeners.add(listener);
+  return () => unauthorizedListeners.delete(listener);
+}
+
+/**
+ * Core request function. credentials: 'include' on every call - auth is
+ * an httpOnly cookie, so the browser must send it cross-origin (the
+ * backend's cors({ origin: CLIENT_URL, credentials: true }) matches).
+ */
+export async function apiRequest(endpoint, options = {}) {
+  const url = `${API_BASE}${endpoint}`;
+
+  const config = {
+    credentials: 'include',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  };
+
+  // multipart bodies (picture upload) must not force a JSON content-type
+  if (options.body instanceof FormData) {
+    delete config.headers['Content-Type'];
+  }
+
+  let response;
+  try {
+    response = await fetch(url, config);
+  } catch {
+    throw new ApiError('Network error. Check your connection.', { status: 0 });
+  }
+
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    // no/invalid JSON body - fine for e.g. a bare 204/500 with no payload
+  }
+
+  if (!response.ok) {
+    const message = data?.error || data?.errors?.[0] || 'Something went wrong.';
+    if (response.status === 401) {
+      unauthorizedListeners.forEach((listener) => listener());
     }
-    
-    const response = await fetch(url, config);
-    const data = await response.json();
-    
-    if (!response.ok) {
-        throw new Error(data.error || data.errors?.[0] || 'Request failed');
-    }
-    
-    return data;
-};
+    throw new ApiError(message, { status: response.status, errors: data?.errors });
+  }
 
-/**
- * Auth API
- */
-export const authAPI = {
-    register: (data) => apiRequest('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
-    login: (data) => apiRequest('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
-    logout: () => apiRequest('/auth/logout', { method: 'POST' }),
-    getProfile: () => apiRequest('/auth/profile'),
-    verifyEmail: (token) => apiRequest(`/auth/verify-email?token=${token}`),
-    forgotPassword: (email) => apiRequest('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
-    resetPassword: (data) => apiRequest('/auth/reset-password', { method: 'POST', body: JSON.stringify(data) })
-};
-
-/**
- * Profile API
- */
-export const profileAPI = {
-    getProfile: () => apiRequest('/profile'),
-    updateProfile: (data) => apiRequest('/profile', { method: 'PUT', body: JSON.stringify(data) }),
-    updateLocation: (data) => apiRequest('/profile/location', { method: 'PUT', body: JSON.stringify(data) }),
-    getTags: () => apiRequest('/profile/tags'),
-    updateTags: (tags) => apiRequest('/profile/tags', { method: 'PUT', body: JSON.stringify({ tags }) }),
-    searchTags: (q) => apiRequest(`/profile/tags/search?q=${encodeURIComponent(q)}`),
-    uploadPicture: (formData) => apiRequest('/profile/pictures', { method: 'POST', body: formData }),
-    setProfilePicture: (pictureId) => apiRequest(`/profile/pictures/${pictureId}/profile`, { method: 'PUT' }),
-    deletePicture: (pictureId) => apiRequest(`/profile/pictures/${pictureId}`, { method: 'DELETE' })
-};
-
-/**
- * Browse API
- */
-export const browseAPI = {
-    getSuggestions: (params = {}) => {
-        const query = new URLSearchParams(params).toString();
-        return apiRequest(`/browse?${query}`);
-    },
-    getSortOptions: () => apiRequest('/browse/sort-options')
-};
-
-/**
- * Search API
- */
-export const searchAPI = {
-    search: (params = {}) => {
-        const query = new URLSearchParams(params).toString();
-        return apiRequest(`/search?${query}`);
-    },
-    getFilterOptions: () => apiRequest('/search/filters')
-};
-
-/**
- * Interaction API
- */
-export const interactionAPI = {
-    viewProfile: (userId) => apiRequest(`/interactions/view/${userId}`),
-    like: (userId) => apiRequest(`/interactions/like/${userId}`, { method: 'POST' }),
-    unlike: (userId) => apiRequest(`/interactions/like/${userId}`, { method: 'DELETE' }),
-    block: (userId) => apiRequest(`/interactions/block/${userId}`, { method: 'POST' }),
-    unblock: (userId) => apiRequest(`/interactions/block/${userId}`, { method: 'DELETE' }),
-    report: (userId, reason) => apiRequest(`/interactions/report/${userId}`, { 
-        method: 'POST', 
-        body: JSON.stringify({ reason }) 
-    }),
-    getVisitors: (params = {}) => {
-        const query = new URLSearchParams(params).toString();
-        return apiRequest(`/interactions/visitors?${query}`);
-    },
-    getMatches: () => apiRequest('/interactions/matches'),
-    getLikedBy: () => apiRequest('/interactions/liked-by'),
-    getBlocked: () => apiRequest('/interactions/blocked')
-};
-
-/**
- * Chat API
- */
-export const chatAPI = {
-    getConversations: () => apiRequest('/chat/conversations'),
-    getMessages: (userId, params = {}) => {
-        const query = new URLSearchParams(params).toString();
-        return apiRequest(`/chat/messages/${userId}?${query}`);
-    },
-    getUnreadCount: () => apiRequest('/chat/unread')
-};
-
-/**
- * Notification API
- */
-export const notificationAPI = {
-    getNotifications: (params = {}) => {
-        const query = new URLSearchParams(params).toString();
-        return apiRequest(`/notifications?${query}`);
-    },
-    getUnreadCount: () => apiRequest('/notifications/unread'),
-    markAsRead: (notificationId) => apiRequest(`/notifications/${notificationId}/read`, { method: 'PUT' }),
-    markAllAsRead: () => apiRequest('/notifications/read-all', { method: 'PUT' })
-};
-
-export default apiRequest;
+  return data;
+}

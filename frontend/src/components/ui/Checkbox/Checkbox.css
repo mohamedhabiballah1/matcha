@@ -1,0 +1,89 @@
+.matcha-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  /* 44px touch target without visual bulk */
+  min-height: 44px;
+}
+
+.matcha-checkbox--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Visually hidden but still focusable/clickable via the label. */
+.matcha-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.matcha-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--on-accent);
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-spring);
+}
+
+.matcha-checkbox:hover .matcha-checkbox__box {
+  border-color: var(--accent);
+}
+
+.matcha-checkbox__input:focus-visible + .matcha-checkbox__box {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.matcha-checkbox__input:checked + .matcha-checkbox__box {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.matcha-checkbox__mark {
+  width: 14px;
+  height: 14px;
+}
+
+.matcha-checkbox__mark path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset var(--dur-base) var(--ease-out);
+}
+
+.matcha-checkbox__input:checked + .matcha-checkbox__box .matcha-checkbox__mark path {
+  stroke-dashoffset: 0;
+}
+
+.matcha-checkbox__label {
+  font-size: var(--fs-base);
+  color: var(--text);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-checkbox__box {
+    transition: background-color var(--dur-fast) linear,
+                border-color var(--dur-fast) linear;
+  }
+
+  .matcha-checkbox__input:checked + .matcha-checkbox__box {
+    transform: none;
+  }
+
+  .matcha-checkbox__mark path {
+    transition: none;
+  }
+}

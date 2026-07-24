@@ -1,0 +1,54 @@
+.matcha-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.matcha-footer__bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  text-align: center;
+}
+
+.matcha-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.matcha-footer__copyright {
+  font-size: var(--fs-xs);
+}
+
+.matcha-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.matcha-footer__link {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-footer__link:hover {
+  color: var(--accent);
+}
+
+.matcha-footer__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .matcha-footer__bar {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

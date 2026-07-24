@@ -1,0 +1,11 @@
+.matcha-register__names {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .matcha-register__names {
+    grid-template-columns: 1fr 1fr;
+  }
+}

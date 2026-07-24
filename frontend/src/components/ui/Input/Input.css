@@ -1,0 +1,135 @@
+.matcha-input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.matcha-input-group__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.matcha-input-group__required {
+  color: var(--danger);
+}
+
+.matcha-input-group__wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding-inline: var(--space-3);
+  height: 44px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.matcha-input-group__wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.matcha-input-group__wrapper--error {
+  border-color: var(--danger);
+}
+
+.matcha-input-group__wrapper--error:focus-within {
+  box-shadow: 0 0 0 3px var(--warm-soft);
+}
+
+.matcha-input-group__wrapper--disabled {
+  opacity: 0.55;
+}
+
+.matcha-input-group__icon {
+  display: inline-flex;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.matcha-input-group__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.matcha-input-group__field::placeholder {
+  color: var(--text-muted);
+}
+
+.matcha-input-group__field:disabled {
+  cursor: not-allowed;
+}
+
+.matcha-input-group__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-input-group__toggle:hover {
+  color: var(--text);
+}
+
+.matcha-input-group__toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Reserved space so error/hint text never shifts the layout below it. */
+.matcha-input-group__footer {
+  min-height: calc(var(--fs-xs) * 1.5 + var(--space-1));
+  margin-top: var(--space-1);
+}
+
+.matcha-input-group__error,
+.matcha-input-group__hint {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  animation: matcha-input-message-in var(--dur-fast) var(--ease-out);
+}
+
+.matcha-input-group__error {
+  color: var(--danger);
+}
+
+.matcha-input-group__hint {
+  color: var(--text-muted);
+}
+
+@keyframes matcha-input-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-input-group__error,
+  .matcha-input-group__hint {
+    animation: none;
+  }
+}

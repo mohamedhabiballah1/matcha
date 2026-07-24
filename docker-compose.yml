@@ -50,7 +50,11 @@ services:
       - ./frontend:/app
       - /app/node_modules
     environment:
-      - VITE_API_URL=http://localhost:3000
+      # Deliberately no VITE_API_URL: client.js defaults to the relative
+      # '/api', which Vite's dev proxy (below) forwards to the backend
+      # container. An absolute URL here would bypass that proxy and 404,
+      # since it wouldn't include the '/api' prefix the client appends.
+      - PROXY_TARGET=http://backend:3000
     command: npm run dev -- --host 0.0.0.0
 
 volumes:

@@ -26,10 +26,18 @@ const register = async (req, res) => {
         const { user, verificationToken } = await UserModel.createUser(
             email, username, first_name, last_name, password
         );
-        
-        // Send verification email
-        await sendVerificationEmail(email, verificationToken);
-        
+
+        // Send verification email. This is best-effort: the account row
+        // already exists at this point, and re-registering the same
+        // email/username would just fail with "already registered" - so
+        // a flaky mail provider must not turn into a stuck, unusable
+        // account. Log the failure and still report success.
+        try {
+            await sendVerificationEmail(email, verificationToken);
+        } catch (mailError) {
+            console.error('Verification email failed to send:', mailError);
+        }
+
         res.status(201).json({
             message: 'Registration successful. Please check your email to verify your account.',
             user: {
@@ -42,7 +50,7 @@ const register = async (req, res) => {
         });
     } catch (error) {
         console.error('Registration error:', error);
-        res.status(500).json({ error: error.message || 'Registration failed' });
+        res.status(500).json({ error: 'Registration failed' });
     }
 };
 
@@ -151,10 +159,17 @@ const requestPasswordReset = async (req, res) => {
         
         // Set reset token
         const resetToken = await UserModel.setResetToken(email);
-        
-        // Send reset email
-        await sendResetEmail(email, resetToken);
-        
+
+        // Best-effort send: a mail-provider failure here must not produce
+        // a different response than the "email doesn't exist" case above,
+        // or the response itself becomes an oracle for which emails are
+        // registered - exactly what this generic message is meant to prevent.
+        try {
+            await sendResetEmail(email, resetToken);
+        } catch (mailError) {
+            console.error('Reset email failed to send:', mailError);
+        }
+
         res.json({ message: 'If the email exists, a reset link has been sent.' });
     } catch (error) {
         console.error('Password reset request error:', error);

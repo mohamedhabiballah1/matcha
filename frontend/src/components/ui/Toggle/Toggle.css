@@ -1,0 +1,71 @@
+.matcha-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.matcha-toggle--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.matcha-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.matcha-toggle__track {
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.matcha-toggle__input:focus-visible + .matcha-toggle__track {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.matcha-toggle__input:checked + .matcha-toggle__track {
+  background: var(--accent);
+}
+
+.matcha-toggle__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(0);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.matcha-toggle__input:checked + .matcha-toggle__track .matcha-toggle__thumb {
+  transform: translateX(20px);
+}
+
+.matcha-toggle__label {
+  font-size: var(--fs-base);
+  color: var(--text);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-toggle__track {
+    transition: background-color var(--dur-fast) linear;
+  }
+
+  .matcha-toggle__thumb {
+    transition: transform var(--dur-fast) linear;
+  }
+}

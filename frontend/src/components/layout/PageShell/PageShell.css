@@ -1,0 +1,9 @@
+.matcha-page-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.matcha-page-shell__main {
+  flex: 1;
+}

@@ -1,0 +1,43 @@
+.matcha-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.matcha-tooltip__bubble {
+  position: absolute;
+  left: 50%;
+  z-index: 20;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(2px);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.matcha-tooltip--top .matcha-tooltip__bubble {
+  bottom: calc(100% + 6px);
+}
+
+.matcha-tooltip--bottom .matcha-tooltip__bubble {
+  top: calc(100% + 6px);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.matcha-tooltip:hover .matcha-tooltip__bubble,
+.matcha-tooltip:focus-within .matcha-tooltip__bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-tooltip__bubble {
+    transition: opacity var(--dur-fast) linear;
+  }
+}

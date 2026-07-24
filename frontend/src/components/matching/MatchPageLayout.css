@@ -1,0 +1,32 @@
+.matcha-match-layout {
+  padding-block: var(--space-6);
+}
+
+.matcha-match-layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.matcha-match-layout__body {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.matcha-match-layout__sidebar {
+  flex: 0 0 260px;
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+}
+
+.matcha-match-layout__sidebar-card {
+  padding: var(--space-4);
+}
+
+.matcha-match-layout__results {
+  flex: 1;
+  min-width: 0;
+}

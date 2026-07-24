@@ -1,0 +1,109 @@
+.matcha-select-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.matcha-select-group__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.matcha-select-group__required {
+  color: var(--danger);
+}
+
+.matcha-select-group__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  height: 44px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.matcha-select-group__wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.matcha-select-group__wrapper--error {
+  border-color: var(--danger);
+}
+
+.matcha-select-group__wrapper--disabled {
+  opacity: 0.55;
+}
+
+.matcha-select-group__field {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding-inline: var(--space-3) var(--space-7);
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.matcha-select-group__field:disabled {
+  cursor: not-allowed;
+}
+
+/* Empty/placeholder value renders muted. */
+.matcha-select-group__field:invalid,
+.matcha-select-group__field option[value=''] {
+  color: var(--text-muted);
+}
+
+.matcha-select-group__field option {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.matcha-select-group__chevron {
+  position: absolute;
+  right: var(--space-3);
+  pointer-events: none;
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-select-group__wrapper:focus-within .matcha-select-group__chevron {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.matcha-select-group__footer {
+  min-height: calc(var(--fs-xs) * 1.5 + var(--space-1));
+  margin-top: var(--space-1);
+}
+
+.matcha-select-group__error {
+  font-size: var(--fs-xs);
+  color: var(--danger);
+}
+
+.matcha-select-group__hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-select-group__chevron {
+    transition: color var(--dur-fast) linear;
+  }
+
+  .matcha-select-group__wrapper:focus-within .matcha-select-group__chevron {
+    transform: none;
+  }
+}

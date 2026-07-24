@@ -1,0 +1,160 @@
+.matcha-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.matcha-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ---- sizes ---- */
+.matcha-btn--sm {
+  height: 44px;
+  padding-inline: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 768px) {
+  .matcha-btn--sm {
+    height: 32px;
+    padding-inline: var(--space-3);
+  }
+}
+
+.matcha-btn--md {
+  height: 44px;
+  padding-inline: var(--space-4);
+  font-size: var(--fs-base);
+}
+
+.matcha-btn--lg {
+  height: 52px;
+  padding-inline: var(--space-5);
+  font-size: var(--fs-lg);
+}
+
+.matcha-btn--full {
+  width: 100%;
+}
+
+/* ---- variants ---- */
+.matcha-btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.matcha-btn--primary:not(:disabled):hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.matcha-btn--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.matcha-btn--secondary:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.matcha-btn--ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.matcha-btn--ghost:not(:disabled):hover {
+  background: var(--bg-subtle);
+}
+
+.matcha-btn--danger {
+  background: var(--danger);
+  color: var(--on-accent);
+}
+
+.matcha-btn--danger:not(:disabled):hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  filter: brightness(0.92);
+}
+
+.matcha-btn--warm {
+  background: var(--warm);
+  color: var(--on-warm);
+}
+
+.matcha-btn--warm:not(:disabled):hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+}
+
+.matcha-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* ---- content / loading crossfade ---- */
+.matcha-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.matcha-btn--loading .matcha-btn__content {
+  opacity: 0;
+}
+
+.matcha-btn__icon {
+  display: inline-flex;
+}
+
+.matcha-btn__spinner {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: matcha-btn-spinner-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes matcha-btn-spinner-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-btn {
+    transition: background-color var(--dur-fast) linear,
+                border-color var(--dur-fast) linear,
+                color var(--dur-fast) linear;
+  }
+
+  .matcha-btn:not(:disabled):hover,
+  .matcha-btn:not(:disabled):active {
+    transform: none;
+  }
+}

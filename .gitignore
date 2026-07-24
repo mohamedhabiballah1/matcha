@@ -25,3 +25,7 @@ npm-debug.log*
 
 # Docker
 docker-compose.override.yml
+
+# Local project instructions (not for the public repo)
+CLAUDE.md
+Design.md

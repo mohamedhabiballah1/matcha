@@ -1,0 +1,113 @@
+.matcha-textarea-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.matcha-textarea-group__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.matcha-textarea-group__required {
+  color: var(--danger);
+}
+
+.matcha-textarea-group__wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.matcha-textarea-group__wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.matcha-textarea-group__wrapper--error {
+  border-color: var(--danger);
+}
+
+.matcha-textarea-group__wrapper--error:focus-within {
+  box-shadow: 0 0 0 3px var(--warm-soft);
+}
+
+.matcha-textarea-group__wrapper--disabled {
+  opacity: 0.55;
+}
+
+.matcha-textarea-group__field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 320px;
+  padding: var(--space-3);
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text);
+  resize: none;
+  overflow-y: auto;
+}
+
+.matcha-textarea-group__field::placeholder {
+  color: var(--text-muted);
+}
+
+.matcha-textarea-group__field:disabled {
+  cursor: not-allowed;
+}
+
+.matcha-textarea-group__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: calc(var(--fs-xs) * 1.5 + var(--space-1));
+  margin-top: var(--space-1);
+}
+
+.matcha-textarea-group__error,
+.matcha-textarea-group__hint {
+  font-size: var(--fs-xs);
+  animation: matcha-textarea-message-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes matcha-textarea-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.matcha-textarea-group__error {
+  color: var(--danger);
+}
+
+.matcha-textarea-group__hint {
+  color: var(--text-muted);
+}
+
+.matcha-textarea-group__count {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-textarea-group__error,
+  .matcha-textarea-group__hint {
+    animation: none;
+  }
+}

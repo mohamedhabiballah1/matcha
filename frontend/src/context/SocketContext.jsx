@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
+import { SOCKET_URL } from '../api/config';
 
 const SocketContext = createContext(null);
 
@@ -35,7 +36,7 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const socket = io({ withCredentials: true });
+    const socket = io(SOCKET_URL, { withCredentials: true });
     socketRef.current = socket;
 
     socket.on('counts:update', (counts) => {

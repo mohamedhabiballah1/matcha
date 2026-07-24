@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+import { API_BASE } from './config';
 
 /**
  * Thrown on any non-2xx response. `errors` is the raw array of message

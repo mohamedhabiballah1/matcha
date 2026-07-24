@@ -8,7 +8,11 @@ const pool = new Pool({
     port: process.env.DB_PORT || 5432,
     user: process.env.DB_USER || 'matcha_user',
     password: process.env.DB_PASSWORD || 'matcha_password',
-    database: process.env.DB_NAME || 'matcha_db'
+    database: process.env.DB_NAME || 'matcha_db',
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    keepAlive: true,
+    connectionTimeoutMillis: 15000,
+    idleTimeoutMillis: 30000
 });
 
 const USER_COUNT = 500;

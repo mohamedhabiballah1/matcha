@@ -1,0 +1,182 @@
+.matcha-user-profile {
+  padding-block: var(--space-5);
+  padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
+  max-width: 900px;
+}
+
+.matcha-user-profile__banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.matcha-user-profile__banner--matched {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.matcha-user-profile__banner--liked {
+  background: var(--warm-soft);
+  color: var(--warm);
+}
+
+.matcha-user-profile__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .matcha-user-profile__layout {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+}
+
+.matcha-user-profile__gallery {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .matcha-user-profile__gallery {
+    flex: 0 0 360px;
+  }
+}
+
+.matcha-user-profile__carousel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.matcha-user-profile__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.matcha-user-profile__photo--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+}
+
+.matcha-user-profile__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.matcha-user-profile__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  cursor: pointer;
+}
+
+.matcha-user-profile__dot--active {
+  background: var(--accent);
+}
+
+.matcha-user-profile__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.matcha-user-profile__name {
+  font-size: var(--fs-2xl);
+}
+
+.matcha-user-profile__age {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.matcha-user-profile__status {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-3);
+}
+
+.matcha-user-profile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.matcha-user-profile__bio {
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.matcha-user-profile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.matcha-user-profile__tag {
+  padding: 2px var(--space-3);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.matcha-user-profile__hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+}
+
+/* Inline actions: hidden on mobile (sticky bottom bar takes over) */
+.matcha-user-profile__actions--inline {
+  display: none;
+}
+
+.matcha-user-profile__actions--sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* >=md: persistent inline actions instead of the sticky bottom bar. This
+   must come after both base rules above so the overrides win. */
+@media (min-width: 768px) {
+  .matcha-user-profile__actions--inline {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .matcha-user-profile__actions--sticky {
+    display: none;
+  }
+}

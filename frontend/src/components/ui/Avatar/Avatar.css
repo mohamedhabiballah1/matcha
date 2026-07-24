@@ -1,0 +1,47 @@
+.matcha-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: visible; /* the dot sits on the edge */
+}
+
+.matcha-avatar__image {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.matcha-avatar__initials {
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.matcha-avatar--sm .matcha-avatar__initials { font-size: var(--fs-xs); }
+.matcha-avatar--md .matcha-avatar__initials { font-size: var(--fs-base); }
+.matcha-avatar--lg .matcha-avatar__initials { font-size: var(--fs-xl); }
+.matcha-avatar--xl .matcha-avatar__initials { font-size: var(--fs-2xl); }
+
+.matcha-avatar__dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%;
+  height: 25%;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--text-muted);
+  border: 2px solid var(--bg);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.matcha-avatar__dot--online {
+  background: var(--success);
+}

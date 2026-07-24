@@ -1,0 +1,28 @@
+.matcha-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  gap: var(--space-3);
+}
+
+.matcha-empty__icon {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.matcha-empty__title {
+  font-size: var(--fs-xl);
+  color: var(--text);
+}
+
+.matcha-empty__description {
+  max-width: 40ch;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.matcha-empty__action {
+  margin-top: var(--space-2);
+}

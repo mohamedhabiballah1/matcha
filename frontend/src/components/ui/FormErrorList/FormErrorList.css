@@ -1,0 +1,37 @@
+.matcha-form-errors {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--warm-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  animation: matcha-form-errors-in var(--dur-fast) var(--ease-out);
+}
+
+.matcha-form-errors ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.matcha-form-errors li {
+  list-style: disc;
+  font-size: var(--fs-sm);
+  color: var(--danger);
+  line-height: 1.5;
+}
+
+@keyframes matcha-form-errors-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-form-errors {
+    animation: none;
+  }
+}

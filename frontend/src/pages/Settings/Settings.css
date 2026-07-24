@@ -1,0 +1,17 @@
+.matcha-settings {
+  padding-block: var(--space-6);
+  max-width: 640px;
+}
+
+.matcha-settings__section {
+  margin-top: var(--space-6);
+}
+
+.matcha-settings__section h2 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-3);
+}
+
+.matcha-settings__card {
+  padding: var(--space-4);
+}

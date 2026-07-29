@@ -7,22 +7,22 @@ export const DEMO_PASSWORD = 'Password123';
 
 export const DEMO_PAIRS = [
   [
-    { username: 'murray6528', firstName: 'Brett', city: 'Le Havre' },
-    { username: 'serenity_bayer79341', firstName: 'Marcel', city: 'Paris' },
+    { username: 'dorcas51124', firstName: 'Myra', city: 'Nice' },
+    { username: 'barton.muller97247', firstName: 'Aida', city: 'Lyon' },
   ],
   [
-    { username: 'mattie29303', firstName: 'Jewel', city: 'Rennes' },
-    { username: 'dedric_rowe8458', firstName: 'Verner', city: 'Reims' },
+    { username: 'darrell_maggio260', firstName: 'Sigmund', city: 'Grenoble' },
+    { username: 'maribel_pfeffer5213', firstName: 'Destiney', city: 'Marseille' },
   ],
   [
-    { username: 'abdul40328', firstName: 'Pauline', city: 'Montpellier' },
-    { username: 'maegan.smith104', firstName: 'Cary', city: 'Reims' },
+    { username: 'gaetano.parisian497', firstName: 'Dino', city: 'Grenoble' },
+    { username: 'braulio38185', firstName: 'Terrill', city: 'Bordeaux' },
   ],
 ];
 
 export const DEMO_SOLO = [
-  { username: 'cordie_boehm7215', firstName: 'Caroline', city: 'Lyon' },
-  { username: 'oren72473', firstName: 'Jarret', city: 'Nice' },
-  { username: 'maya_roberts22236', firstName: 'Dorothy', city: 'Rennes' },
-  { username: 'afton.hane75207', firstName: 'Doug', city: 'Lille' },
+  { username: 'eriberto.prohaska5442', firstName: 'Judge', city: 'Grenoble' },
+  { username: 'caden_stiedemann203', firstName: 'Esther', city: 'Le Havre' },
+  { username: 'francesco_ziemann436', firstName: 'Garrick', city: 'Le Havre' },
+  { username: 'audreanne.sipes490', firstName: 'Davin', city: 'Reims' },
 ];

@@ -290,8 +290,37 @@
   font-weight: 600;
 }
 
+.matcha-landing__account-username-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .matcha-landing__account-username {
   font-size: var(--fs-sm);
+  color: var(--accent);
+}
+
+.matcha-landing__account-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.matcha-landing__account-copy:hover {
+  color: var(--accent);
+  background: var(--border);
+}
+
+.matcha-landing__account-copied {
+  font-size: var(--fs-xs);
   color: var(--accent);
 }
 

@@ -1,13 +1,39 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HeartIcon } from '../../components/icons/HeartIcon';
+import { CopyIcon } from '../../components/icons/CopyIcon';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { DEMO_PAIRS, DEMO_SOLO, DEMO_PASSWORD } from './demoAccountsData';
 
 function AccountChip({ account }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(account.username);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // clipboard API unavailable (e.g. insecure context) - nothing to do
+    }
+  };
+
   return (
     <div className="matcha-landing__account">
       <span className="matcha-landing__account-name">{account.firstName}</span>
-      <span className="matcha-landing__account-username">@{account.username}</span>
+      <span className="matcha-landing__account-username-row">
+        <span className="matcha-landing__account-username">@{account.username}</span>
+        <button
+          type="button"
+          className="matcha-landing__account-copy"
+          onClick={handleCopy}
+          aria-label={`Copy username @${account.username}`}
+          title={copied ? 'Copied!' : 'Copy username'}
+        >
+          <CopyIcon size={14} />
+        </button>
+        {copied && <span className="matcha-landing__account-copied">Copied!</span>}
+      </span>
       <span className="matcha-landing__account-city">{account.city}</span>
     </div>
   );

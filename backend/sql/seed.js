@@ -18,6 +18,31 @@ const pool = new Pool({
 const USER_COUNT = 500;
 const PASSWORD = 'Password123'; // Default password for all seed users
 
+// Accounts advertised on the landing page. Keep in sync with
+// frontend/src/pages/Landing/demoAccountsData.js. They take the first slots
+// of USER_COUNT, so reseeding never breaks the published demo logins.
+const DEMO_PAIRS = [
+    [
+        { username: 'dorcas51124', firstName: 'Myra', city: 'Nice' },
+        { username: 'barton.muller97247', firstName: 'Aida', city: 'Lyon' }
+    ],
+    [
+        { username: 'darrell_maggio260', firstName: 'Sigmund', city: 'Grenoble' },
+        { username: 'maribel_pfeffer5213', firstName: 'Destiney', city: 'Marseille' }
+    ],
+    [
+        { username: 'gaetano.parisian497', firstName: 'Dino', city: 'Grenoble' },
+        { username: 'braulio38185', firstName: 'Terrill', city: 'Bordeaux' }
+    ]
+];
+const DEMO_SOLO = [
+    { username: 'eriberto.prohaska5442', firstName: 'Judge', city: 'Grenoble' },
+    { username: 'caden_stiedemann203', firstName: 'Esther', city: 'Le Havre' },
+    { username: 'francesco_ziemann436', firstName: 'Garrick', city: 'Le Havre' },
+    { username: 'audreanne.sipes490', firstName: 'Davin', city: 'Reims' }
+];
+const DEMO_ACCOUNTS = [...DEMO_PAIRS.flat(), ...DEMO_SOLO];
+
 // Common tags for dating app
 const TAGS = [
     'vegan', 'vegetarian', 'fitness', 'gaming', 'geek', 'nerd', 'music', 'travel',
@@ -106,7 +131,10 @@ async function seedUsers() {
 
     for (let i = 0; i < USER_COUNT; i++) {
         const gender = faker.helpers.arrayElement(GENDERS);
-        const city = faker.helpers.arrayElement(CITIES);
+        const demo = DEMO_ACCOUNTS[i];
+        const city = demo
+            ? CITIES.find(c => c.name === demo.city)
+            : faker.helpers.arrayElement(CITIES);
         
         // Add some randomness to location
         const lat = city.lat + (Math.random() - 0.5) * 0.1;
@@ -121,13 +149,14 @@ async function seedUsers() {
             RETURNING id`,
             [
                 faker.internet.email().toLowerCase(),
-                faker.internet.userName().toLowerCase() + i,
-                faker.person.firstName().substring(0, 100),
+                demo ? demo.username : faker.internet.userName().toLowerCase() + i,
+                demo ? demo.firstName : faker.person.firstName().substring(0, 100),
                 faker.person.lastName().substring(0, 100),
                 passwordHash,
                 true, // All seed users are verified
                 gender,
-                faker.helpers.arrayElement(SEXUAL_PREFS),
+                // Bisexual demo accounts always see candidates of any gender
+                demo ? 'bisexual' : faker.helpers.arrayElement(SEXUAL_PREFS),
                 faker.helpers.arrayElement(BIO_TEMPLATES),
                 faker.date.between({ from: '1960-01-01', to: '2005-12-31' }),
                 0, // fame is recomputed from the real formula after likes/visits are seeded
@@ -197,6 +226,18 @@ async function seedLikes(userIds) {
         }
     }
     
+    // Demo pairs must match each other so chat is unlocked for them
+    for (const [a, b] of DEMO_PAIRS) {
+        await pool.query(
+            `INSERT INTO likes (liker_id, liked_id)
+             SELECT x.id, y.id FROM users x, users y
+             WHERE (x.username = $1 AND y.username = $2)
+                OR (x.username = $2 AND y.username = $1)
+             ON CONFLICT DO NOTHING`,
+            [a.username, b.username]
+        );
+    }
+
     console.log(`Created ${count} likes`);
 }
 

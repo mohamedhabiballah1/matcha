@@ -1,10 +1,8 @@
-const jwt = require('jsonwebtoken');
 const cookie = require('cookie');
 const db = require('../config/db');
+const { verifySessionToken, verifySocketToken } = require('../middleware/auth');
 const MessageModel = require('../models/message');
 const NotificationModel = require('../models/notification');
-
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_jwt_secret_change_in_production';
 
 // Store online users: userId -> socketId
 const onlineUsers = new Map();
@@ -16,17 +14,19 @@ const socketHandler = (io) => {
     // Middleware to authenticate socket connections
     io.use(async (socket, next) => {
         try {
-            // Auth is an httpOnly cookie (same as the REST API), not a token
-            // the client can read and hand over explicitly. Parse it from
-            // the handshake's raw Cookie header instead.
+            // Prefer the short-lived token from GET /api/auth/socket-token,
+            // needed when the socket is on another domain than the page. Fall
+            // back to the session cookie for same-origin connections.
+            const socketToken = socket.handshake.auth?.token;
             const cookies = cookie.parse(socket.handshake.headers.cookie || '');
-            const token = cookies.token;
 
-            if (!token) {
+            if (!socketToken && !cookies.token) {
                 return next(new Error('Authentication required'));
             }
             
-            const decoded = jwt.verify(token, JWT_SECRET);
+            const decoded = socketToken
+                ? verifySocketToken(socketToken)
+                : verifySessionToken(cookies.token);
             
             // Get user from database
             const result = await db.query(
@@ -203,6 +203,10 @@ const socketHandler = (io) => {
         socket.on('disconnect', async () => {
             console.log(`User disconnected: ${socket.user.username} (${userId})`);
             
+            // A newer connection (page refresh, second tab) may have replaced
+            // this one; the user is still online then
+            if (onlineUsers.get(userId) !== socket.id) return;
+
             // Remove from online users
             onlineUsers.delete(userId);
             

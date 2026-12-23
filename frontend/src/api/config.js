@@ -10,6 +10,10 @@ const RAW_API_URL = import.meta.env.VITE_API_URL;
 
 export const API_BASE = RAW_API_URL || '/api';
 
-export const SOCKET_URL = RAW_API_URL
-  ? RAW_API_URL.replace(/\/api\/?$/, '')
-  : undefined;
+/**
+ * Vercel's rewrites cannot proxy WebSockets, so production sets
+ * VITE_SOCKET_URL (.env.production) to reach the backend directly.
+ */
+export const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  (RAW_API_URL ? RAW_API_URL.replace(/\/api\/?$/, '') : undefined);

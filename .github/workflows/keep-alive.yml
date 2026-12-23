@@ -1,0 +1,28 @@
+# Supabase pauses free projects that get no database activity, which makes
+# every API request fail with a 500. /api/health runs a real query, so one
+# request a day keeps the project active. A failed run means the backend or
+# the database is down.
+#
+# GitHub disables scheduled workflows in public repos after 60 days without
+# repo activity; re-enable this one from the Actions tab if that happens.
+name: Keep database alive
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query the database through the health endpoint
+        # Generous timeout and retries: Render's free tier sleeps when idle
+        # and can take about a minute to wake up.
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 90 --retry 4 --retry-delay 15 --retry-all-errors \
+            https://matcha-83jt.onrender.com/api/health

@@ -157,7 +157,9 @@ async function seedUsers() {
                 gender,
                 // Bisexual demo accounts always see candidates of any gender
                 demo ? 'bisexual' : faker.helpers.arrayElement(SEXUAL_PREFS),
-                faker.helpers.arrayElement(BIO_TEMPLATES),
+                // The app redirects incomplete profiles away from every page, so
+                // a demo account without a bio could never open Browse or Search
+                faker.helpers.arrayElement(demo ? BIO_TEMPLATES.filter(Boolean) : BIO_TEMPLATES),
                 faker.date.between({ from: '1960-01-01', to: '2005-12-31' }),
                 0, // fame is recomputed from the real formula after likes/visits are seeded
                 lat,

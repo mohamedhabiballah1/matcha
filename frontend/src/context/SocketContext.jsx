@@ -2,15 +2,19 @@ import { createContext, useContext, useEffect, useRef, useState, useCallback } f
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
 import { SOCKET_URL } from '../api/config';
+import { authAPI } from '../api/auth';
+
+const AUTH_RETRY_MS = 5000;
 
 const SocketContext = createContext(null);
 
 /**
  * One Socket.IO connection, opened once `user` is set and closed on
- * logout (DESIGN.md §11.4). Auth rides the same httpOnly cookie as the
- * REST API (withCredentials: true) - see backend/sockets/index.js,
- * which now parses that cookie instead of expecting a token handed to
- * it explicitly. socket.io-client reconnects with backoff by default.
+ * logout (DESIGN.md §11.4). In production the socket is on the backend's
+ * own domain, where the session cookie isn't sent, so every (re)connection
+ * fetches a short-lived token through the REST API and hands it over - see
+ * backend/sockets/index.js. socket.io-client reconnects with backoff by
+ * default, except when the server refuses the handshake.
  *
  * Event names match the real backend (backend/sockets/index.js), not
  * DESIGN.md's original placeholder names - see the §11.4 decision log.
@@ -36,8 +40,28 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const socket = io(SOCKET_URL, { withCredentials: true });
+    const socket = io(SOCKET_URL, {
+      withCredentials: true,
+      // WebSocket first; polling only for networks that block it
+      transports: ['websocket', 'polling'],
+      tryAllTransports: true,
+      auth: (cb) => {
+        authAPI
+          .getSocketToken()
+          .then(({ token }) => cb({ token }))
+          .catch(() => cb({}));
+      },
+    });
     socketRef.current = socket;
+
+    let retryTimer;
+    socket.on('connect_error', () => {
+      // inactive = refused by the server, which socket.io never retries
+      if (!socket.active) {
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(() => socket.connect(), AUTH_RETRY_MS);
+      }
+    });
 
     socket.on('counts:update', (counts) => {
       if (typeof counts.unreadMessages === 'number') setUnreadMessages(counts.unreadMessages);
@@ -74,7 +98,10 @@ export function SocketProvider({ children }) {
       errorListeners.current.forEach((fn) => fn(err));
     });
 
-    return () => socket.disconnect();
+    return () => {
+      clearTimeout(retryTimer);
+      socket.disconnect();
+    };
   }, [user]);
 
   const sendMessage = useCallback((receiverId, body) => {
